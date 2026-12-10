@@ -1,0 +1,20 @@
+{
+ "case_id": "localtest-build",
+ "task": "Prepare a 10-minute group-meeting talk from the paper using the provided template. Max 8 slides (backup pages for Q&A do not count). Include anticipated questions with prepared answers.",
+ "slide_limit": 8,
+ "audience": "group meeting",
+ "duration_min": 10,
+ "language": "en",
+ "goal": "update the lab on FusionQA and decide next step",
+ "paper": "paper.pdf",
+ "template": "template.pptx",
+ "output_contract": {
+  "fields": [
+   "deck",
+   "page_evidence",
+   "pacing_table",
+   "qa_pack",
+   "export_checks"
+  ]
+ }
+}
