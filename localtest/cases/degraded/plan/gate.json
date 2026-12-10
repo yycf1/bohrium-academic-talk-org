@@ -1,0 +1,27 @@
+{
+ "schema": "academic-talk-org/gate/v1",
+ "pass": true,
+ "n_violations": 0,
+ "summary": {
+  "main_pages": 4,
+  "backup_pages": 0,
+  "qa_entries": 2,
+  "sum_pacing_seconds": 200,
+  "duration_min": 6,
+  "slide_limit": 4
+ },
+ "violations": [],
+ "warnings": [
+  {
+   "type": "pacing_margin",
+   "sum_pacing_seconds": 200,
+   "target_talk_seconds": 240.0,
+   "fix": "tighten pacing toward the target"
+  },
+  {
+   "type": "qa_pack_thin",
+   "n": 2,
+   "fix": "anticipate >=3 likely questions (mechanism / data / baseline / limitation)"
+  }
+ ]
+}
