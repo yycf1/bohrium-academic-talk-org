@@ -1,0 +1,192 @@
+{
+  "schema": "academic-talk-org/plan/v1",
+  "case_id": "localtest-adapt",
+  "meta": {
+    "route": "adapt",
+    "title": "FusionQA — defense: novelty chain and boundaries",
+    "slide_limit": 8,
+    "audience": "defense",
+    "duration_min": 15,
+    "language": "en",
+    "paper": {"title": "FusionQA: Retrieval-Augmented Answering with Calibrated Fusion"}
+  },
+  "narrative": {
+    "research_question": "Can retriever-confidence calibration improve passage fusion in open-domain QA without extra inference cost?",
+    "contributions": [
+      "calibration-before-fusion as the novelty claim",
+      "consistent cross-benchmark gains",
+      "quantified error reduction and honest cost/boundary analysis"
+    ],
+    "limitations": ["1.2 ms latency", "English-only", "short-form QA only"]
+  },
+  "slides": [
+    {
+      "no": 1, "target_slide": 1, "section": "opening", "role": "title",
+      "title": "Calibration before fusion: a measurable, low-cost novelty",
+      "bullets": [
+        {"text": "claim: calibrating retriever confidence lifts fusion EM by up to +9.4",
+         "evidence": {"kind": "table", "loc": "p.4 Table 1", "page": 4,
+                      "quote": "Baseline 62.4 55.1 48.7 FusionQA 71.8 63.9 56.2",
+                      "strength": "derived"}},
+        {"text": "cost bounded at 1.2 ms per query",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "Calibration adds 1.2 ms latency per query on our V100 setup.",
+                      "strength": "direct"}}
+      ],
+      "notes": "[~40s] In: committee greeting. Out: 'the gap this fills.' Replace the draft's vague 'about 72' with the exact numbers.",
+      "pacing_seconds": 40
+    },
+    {
+      "no": 2, "target_slide": 2, "section": "background", "role": "motivation",
+      "title": "Gap: equal-weight fusion ignores confidence spread",
+      "bullets": [
+        {"text": "prior fusion concatenates passages with equal weight",
+         "evidence": {"kind": "text", "loc": "p.2 §1", "page": 2,
+                      "quote": "approaches concatenate passages with equal weight, which we show is",
+                      "strength": "direct"}},
+        {"text": "confidence varies by an order of magnitude",
+         "evidence": {"kind": "text", "loc": "p.2 §1", "page": 2,
+                      "quote": "suboptimal when retriever confidence varies by an order of magnitude.",
+                      "strength": "direct"}}
+      ],
+      "notes": "[~75s] In: 'why existing fusion leaves accuracy on the table.' Out: 'the mechanism next.' Draft had pasted intro paragraphs — now compressed to the gap statement.",
+      "pacing_seconds": 75
+    },
+    {
+      "no": 3, "target_slide": 3, "section": "approach", "role": "method",
+      "title": "Mechanism: temperature-scaled calibration, weighted top-10 fusion",
+      "bullets": [
+        {"text": "temperature-scaled retriever scores each passage",
+         "evidence": {"kind": "text", "loc": "p.3 §2", "page": 3,
+                      "quote": "FusionQA scores each passage with a temperature-scaled retriever,",
+                      "strength": "direct"}},
+        {"text": "fuses top-10 passages weighted by calibrated probability",
+         "evidence": {"kind": "text", "loc": "p.3 §2", "page": 3,
+                      "quote": "then fuses top-10 passages weighted by calibrated probability. The",
+                      "strength": "direct"}},
+        {"text": "calibration loss on 8,000 held-out examples (2)",
+         "evidence": {"kind": "equation", "loc": "p.3 §2 (2)", "page": 3,
+                      "quote": "8,000 examples (2). Training uses AdamW with lr 3e-5 for 3 epochs.",
+                      "strength": "direct"}}
+      ],
+      "notes": "[~90s] In: 'how the novelty works.' Expect 'is this just score normalization?' — temperature scaling is fit on held-out data, eq (2). Out: 'evidence next.'",
+      "pacing_seconds": 90
+    },
+    {
+      "no": 4, "section": "results", "role": "result",
+      "title": "Evidence 1: NaturalQA EM 62.4 to 71.8",
+      "bullets": [
+        {"text": "+9.4 points; gains grow with fused passages up to 10",
+         "evidence": {"kind": "figure", "loc": "p.4 Figure 2", "page": 4,
+                      "quote": "Figure 2: Exact match vs. number of fused passages",
+                      "strength": "direct"}}
+      ],
+      "figures": [{"source": "Figure 2", "action": "crop_from_pdf", "pdf_page": 4,
+                   "caption": "Figure 2: Exact match vs. number of fused passages (blue: calibrated, red: uncalibrated)."}],
+      "notes": "[~80s] In: 'first evidence block.' Point at the blue curve. Out: 'consistent across benchmarks.'",
+      "pacing_seconds": 80
+    },
+    {
+      "no": 5, "section": "results", "role": "result",
+      "title": "Evidence 2: consistent on TriviaQA and SQuAD-opendra",
+      "bullets": [
+        {"text": "TriviaQA 55.1 to 63.9; SQuAD-opendra 48.7 to 56.2",
+         "evidence": {"kind": "table", "loc": "p.4 Table 1", "page": 4,
+                      "quote": "Baseline 62.4 55.1 48.7 FusionQA 71.8 63.9 56.2",
+                      "strength": "direct"}},
+        {"text": "fusion error down 23.5% relative",
+         "evidence": {"kind": "text", "loc": "p.1 abstract", "page": 1,
+                      "quote": "calibration loss reduces fusion error by 23.5% relative to uncalibrated",
+                      "strength": "direct"}}
+      ],
+      "notes": "[~70s] In: 'not a single-benchmark artifact.' Out: 'what it costs.'",
+      "pacing_seconds": 70
+    },
+    {
+      "no": 6, "section": "discussion", "role": "limitation",
+      "title": "Boundary of validity: cost and scope",
+      "bullets": [
+        {"text": "1.2 ms per query on V100; other hardware untested",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "Calibration adds 1.2 ms latency per query on our V100 setup.",
+                      "strength": "direct"}},
+        {"text": "English short-form QA only; multilingual untested",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "Multilingual transfer is untested; all benchmarks are English.",
+                      "strength": "direct"}}
+      ],
+      "notes": "[~80s] In: 'where the claim stops.' Pre-empt the committee's boundary probe. Out: 'contributions recap.'",
+      "pacing_seconds": 80
+    },
+    {
+      "no": 7, "section": "closing", "role": "conclusion",
+      "title": "Contributions: mechanism, cross-benchmark evidence, bounded cost",
+      "bullets": [
+        {"text": "calibration-before-fusion with measured gains and stated limits",
+         "evidence": {"kind": "text", "loc": "p.1 abstract", "page": 1,
+                      "quote": "system that calibrates retriever confidence before fusion. Across three",
+                      "strength": "direct"}}
+      ],
+      "notes": "[~60s] In: recap chain. Out: open for questions (~4 min reserved).",
+      "pacing_seconds": 60
+    },
+    {
+      "no": 8, "section": "results", "role": "backup", "backup": true,
+      "title": "Full benchmark table and fairness statement",
+      "bullets": [
+        {"text": "identical splits, same retriever per benchmark",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "identical splits and the same retriever per benchmark.",
+                      "strength": "direct"}}
+      ],
+      "notes": "BACKUP — show if the committee probes comparison fairness.",
+      "pacing_seconds": 0
+    }
+  ],
+  "qa_pack": [
+    {
+      "question": "Is calibration just re-normalizing retrieval scores?",
+      "audience_source": "defense — mechanism probe",
+      "answer_points": [
+        {"text": "no: temperature scaling is fit on 8,000 held-out examples, eq (2)",
+         "evidence": {"kind": "equation", "loc": "p.3 §2 (2)", "page": 3,
+                      "quote": "8,000 examples (2). Training uses AdamW with lr 3e-5 for 3 epochs.",
+                      "strength": "direct"}}
+      ],
+      "cite_slide": 3
+    },
+    {
+      "question": "Are comparisons fair (splits, retriever)?",
+      "audience_source": "defense — evaluation probe",
+      "answer_points": [
+        {"text": "identical splits and the same retriever per benchmark",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "identical splits and the same retriever per benchmark.",
+                      "strength": "direct"}}
+      ],
+      "cite_slide": 5, "backup_ref": 8
+    },
+    {
+      "question": "Does the gain survive without calibration?",
+      "audience_source": "defense — ablation probe",
+      "answer_points": [
+        {"text": "uncalibrated fusion error is 23.5% higher relative",
+         "evidence": {"kind": "text", "loc": "p.1 abstract", "page": 1,
+                      "quote": "calibration loss reduces fusion error by 23.5% relative to uncalibrated",
+                      "strength": "direct"}}
+      ],
+      "cite_slide": 5
+    },
+    {
+      "question": "Would this hold beyond English short-form QA?",
+      "audience_source": "defense — generality probe",
+      "answer_points": [
+        {"text": "not claimed; untested — stated as the work's boundary",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "Long-form generative QA is out of scope. All comparisons use",
+                      "strength": "judgment"}}
+      ],
+      "cite_slide": 6
+    }
+  ]
+}

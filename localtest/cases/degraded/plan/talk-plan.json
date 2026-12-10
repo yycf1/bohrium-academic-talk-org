@@ -1,0 +1,96 @@
+{
+  "schema": "academic-talk-org/plan/v1",
+  "case_id": "localtest-degraded",
+  "meta": {
+    "route": "build",
+    "title": "FusionQA — review panel briefing",
+    "slide_limit": 4,
+    "audience": "review panel",
+    "duration_min": 6,
+    "language": "en",
+    "paper": {"title": "FusionQA: Retrieval-Augmented Answering with Calibrated Fusion"}
+  },
+  "narrative": {
+    "research_question": "Can retriever-confidence calibration improve passage fusion in open-domain QA without extra inference cost?",
+    "contributions": ["calibration before fusion", "cross-benchmark gains", "bounded cost"],
+    "limitations": ["English-only", "1.2 ms cost", "short-form QA"]
+  },
+  "slides": [
+    {
+      "no": 1, "section": "opening", "role": "title",
+      "title": "Calibrated fusion: pilot evidence is promising but preliminary",
+      "bullets": [
+        {"text": "retrieval-augmented QA with confidence calibration",
+         "evidence": {"kind": "text", "loc": "p.1 abstract", "page": 1,
+                      "quote": "system that calibrates retriever confidence before fusion. Across three",
+                      "strength": "direct"}}
+      ],
+      "notes": "[~30s] In: greeting. Out: 'the specific aim.' Panel audience: keep jargon out.",
+      "pacing_seconds": 30
+    },
+    {
+      "no": 2, "section": "approach", "role": "method",
+      "title": "Aim: calibrate retriever confidence before fusing passages",
+      "bullets": [
+        {"text": "temperature-scaled scores, weighted top-10 fusion",
+         "evidence": {"kind": "text", "loc": "p.3 §2", "page": 3,
+                      "quote": "then fuses top-10 passages weighted by calibrated probability. The",
+                      "strength": "direct"}}
+      ],
+      "notes": "[~55s] In: aim. Out: 'evidence to date, with strength labels.'",
+      "pacing_seconds": 55
+    },
+    {
+      "no": 3, "section": "results", "role": "result",
+      "title": "Evidence to date: EM 62.4 to 71.8 on NaturalQA",
+      "bullets": [
+        {"text": "consistent on three benchmarks (direct evidence)",
+         "evidence": {"kind": "table", "loc": "p.4 Table 1", "page": 4,
+                      "quote": "Baseline 62.4 55.1 48.7 FusionQA 71.8 63.9 56.2",
+                      "strength": "direct"}},
+        {"text": "generalisation beyond English remains untested (judgment)",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "Multilingual transfer is untested; all benchmarks are English.",
+                      "strength": "judgment"}}
+      ],
+      "notes": "[~70s] In: 'what we can already stand behind.' Strength labels visible: direct vs judgment. Out: 'risks.'",
+      "pacing_seconds": 70
+    },
+    {
+      "no": 4, "section": "closing", "role": "conclusion",
+      "title": "Risk: scope is English short-form QA; cost 1.2 ms",
+      "bullets": [
+        {"text": "known boundary, stated before asked",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "Calibration adds 1.2 ms latency per query on our V100 setup.",
+                      "strength": "direct"}}
+      ],
+      "notes": "[~45s] In: risks & mitigations. Out: reserve ~1.5 min Q&A.",
+      "pacing_seconds": 45
+    }
+  ],
+  "qa_pack": [
+    {
+      "question": "What is the biggest risk?",
+      "audience_source": "review panel — risk probe",
+      "answer_points": [
+        {"text": "gains are measured in English short-form QA only",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "Multilingual transfer is untested; all benchmarks are English.",
+                      "strength": "direct"}}
+      ],
+      "cite_slide": 4
+    },
+    {
+      "question": "How strong is the current evidence?",
+      "audience_source": "review panel — evidence strength probe",
+      "answer_points": [
+        {"text": "direct: three benchmarks with identical splits; judgment: transfer",
+         "evidence": {"kind": "table", "loc": "p.4 Table 1", "page": 4,
+                      "quote": "Table 1: Exact match (%) on three benchmarks.",
+                      "strength": "direct"}}
+      ],
+      "cite_slide": 3
+    }
+  ]
+}

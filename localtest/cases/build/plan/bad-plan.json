@@ -1,0 +1,70 @@
+{
+  "schema": "academic-talk-org/plan/v1",
+  "case_id": "localtest-build-BAD",
+  "meta": {
+    "route": "build", "title": "bad plan fixture", "slide_limit": 8,
+    "audience": "group meeting", "duration_min": 10, "language": "en"
+  },
+  "slides": [
+    {
+      "no": 1, "section": "results", "role": "result",
+      "title": "FusionQA reaches 99.9 EM everywhere",
+      "bullets": [
+        {"text": "99.9 exact match on NaturalQA",
+         "evidence": {"kind": "table", "loc": "p.4 Table 1", "page": 4,
+                      "quote": "Baseline 62.4 55.1 48.7 FusionQA 71.8 63.9 56.2",
+                      "strength": "direct"}}
+      ],
+      "pacing_seconds": 250
+    },
+    {
+      "no": 2, "section": "results", "role": "figure",
+      "title": "See Figure 7 for the ablation",
+      "bullets": [
+        {"text": "ablation in Figure 7",
+         "evidence": {"kind": "figure", "loc": "p.9 Figure 7", "page": 9,
+                      "quote": "Figure 7: ablation study",
+                      "strength": "direct"}}
+      ],
+      "pacing_seconds": 250
+    },
+    {
+      "no": 3, "section": "results", "role": "result",
+      "title": "Results improve dramatically",
+      "bullets": [
+        {"text": "exact match improves dramatically on all tasks",
+         "evidence": {"kind": "text", "loc": "p.4 §3", "page": 4,
+                      "quote": "Exact match improves dramatically on all tasks.",
+                      "strength": "direct"}},
+        {"text": "huge win with no cost",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "strength": "direct"}}
+      ],
+      "pacing_seconds": 250
+    },
+    {"no": 4, "section": "results", "role": "result", "title": "filler 4",
+      "bullets": [{"text": "x", "evidence": {"kind": "text", "loc": "p.1", "page": 1, "quote": "Abstract. We present FusionQA, a retrieval-augmented question answering", "strength": "direct"}}], "pacing_seconds": 60},
+    {"no": 5, "section": "results", "role": "result", "title": "filler 5",
+      "bullets": [{"text": "x", "evidence": {"kind": "text", "loc": "p.1", "page": 1, "quote": "Abstract. We present FusionQA, a retrieval-augmented question answering", "strength": "direct"}}], "pacing_seconds": 60},
+    {"no": 6, "section": "results", "role": "result", "title": "filler 6",
+      "bullets": [{"text": "x", "evidence": {"kind": "text", "loc": "p.1", "page": 1, "quote": "Abstract. We present FusionQA, a retrieval-augmented question answering", "strength": "direct"}}], "pacing_seconds": 60},
+    {"no": 7, "section": "results", "role": "result", "title": "filler 7",
+      "bullets": [{"text": "x", "evidence": {"kind": "text", "loc": "p.1", "page": 1, "quote": "Abstract. We present FusionQA, a retrieval-augmented question answering", "strength": "direct"}}], "pacing_seconds": 60},
+    {"no": 8, "section": "results", "role": "result", "title": "filler 8",
+      "bullets": [{"text": "x", "evidence": {"kind": "text", "loc": "p.1", "page": 1, "quote": "Abstract. We present FusionQA, a retrieval-augmented question answering", "strength": "direct"}}], "pacing_seconds": 60},
+    {"no": 9, "section": "results", "role": "result", "title": "filler 9",
+      "bullets": [{"text": "x", "evidence": {"kind": "text", "loc": "p.1", "page": 1, "quote": "Abstract. We present FusionQA, a retrieval-augmented question answering", "strength": "direct"}}], "pacing_seconds": 60}
+  ],
+  "qa_pack": [
+    {
+      "question": "Are the numbers fair?",
+      "answer_points": [
+        {"text": "yes",
+         "evidence": {"kind": "text", "loc": "p.4", "page": 4,
+                      "quote": "Table 1: Exact match (%) on three benchmarks.",
+                      "strength": "direct"}}
+      ],
+      "cite_slide": 42
+    }
+  ]
+}

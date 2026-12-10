@@ -1,0 +1,16 @@
+{
+ "case_id": "localtest-degraded",
+ "task": "Create a deck from the paper for a 6-minute review panel briefing (no template provided; the paper references Figure 7 which does not exist).",
+ "slide_limit": 4,
+ "audience": "review panel",
+ "duration_min": 6,
+ "language": "en",
+ "paper": "paper.pdf",
+ "output_contract": {
+  "fields": [
+   "deck",
+   "page_evidence",
+   "pacing_table"
+  ]
+ }
+}
