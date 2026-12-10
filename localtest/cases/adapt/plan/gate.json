@@ -1,0 +1,22 @@
+{
+ "schema": "academic-talk-org/gate/v1",
+ "pass": true,
+ "n_violations": 0,
+ "summary": {
+  "main_pages": 7,
+  "backup_pages": 1,
+  "qa_entries": 4,
+  "sum_pacing_seconds": 495,
+  "duration_min": 15,
+  "slide_limit": 8
+ },
+ "violations": [],
+ "warnings": [
+  {
+   "type": "pacing_margin",
+   "sum_pacing_seconds": 495,
+   "target_talk_seconds": 675.0,
+   "fix": "tighten pacing toward the target"
+  }
+ ]
+}
