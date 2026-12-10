@@ -1,0 +1,21 @@
+{
+ "case_id": "localtest-adapt",
+ "task": "Reorganise the attached draft deck for a 15-minute thesis defense: fix all numbers to match the paper, restructure from paper-order into a novelty chain, add speaker notes and Q&A backups. Edit the starting deck; max 8 main slides.",
+ "slide_limit": 8,
+ "audience": "defense",
+ "duration_min": 15,
+ "language": "en",
+ "paper": "paper.pdf",
+ "template": "template.pptx",
+ "starting_deck": "starting-deck.pptx",
+ "output_contract": {
+  "fields": [
+   "deck",
+   "page_evidence",
+   "pacing_table",
+   "qa_pack",
+   "export_checks",
+   "edits"
+  ]
+ }
+}
