@@ -1,0 +1,1 @@
+Reorganise the attached draft deck for a 15-minute thesis defense: fix all numbers to match the paper, restructure from paper-order into a novelty chain, add speaker notes and Q&A backups. Edit the starting deck; max 8 main slides.
